@@ -1,0 +1,13 @@
+interface:
+  display_name: CMS操作マニュアル作成
+  short_description: 各種CMSの機能や読者の権限に合わせ、日本語の操作手順書を作成・更新します
+  default_prompt: $write-cms-manual を使って、指定したCMSの対象機能について、操作手順と結果の確認方法をまとめてください。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

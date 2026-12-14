@@ -1,0 +1,13 @@
+interface:
+  display_name: ウェブアクセシビリティ適合試験
+  short_description: ページ抽出、miCheckerでの試験、ページ別記録、結果公開用ページの作成
+  default_prompt: $a11y-exam で対象サイトの試験を行い、結果公開用ページを作成してください。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

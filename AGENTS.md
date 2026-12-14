@@ -28,4 +28,4 @@ foreach ($skillsDir in @("$env:USERPROFILE\.gemini\config\skills", "$env:USERPRO
 ## 3. ドキュメント更新と GitHub への反映
 
 - 新規スキル追加時は `README.md` の「収録スキル」にスキル名と概要を追記する。
-- スキルの追加・変更後は `git add` / `git commit` / `git push origin main` を実行し、GitHub リポジトリを最新に保つ。
+- スキルの新規追加・既存スキルの修正を行った場合は、必ず `git add` / `git commit` / `git push origin main` を実行し、GitHub リポジトリへ反映して最新に保つ。

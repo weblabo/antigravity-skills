@@ -1,25 +1,36 @@
 # antigravity-skills
 
-自作の Antigravity 用スキルを管理するリポジトリです。
+自作の Antigravity / Codex 共用スキルを管理するリポジトリです。
 
 ## 収録スキル
 
 - `a11y-exam` — ウェブアクセシビリティ適合試験（JIS X 8341-3:2016 レベルAA）
 - `write-cms-manual` — CMS操作マニュアル作成（Joruri CMS 等）
+- `code-refactoring-standard` — CSS/JS/HTML のリファクタリング規範
+- `design-system-skill` — 「Design without code」のモダン UI デザインシステム
+- `development-workflow-skill` — Git 運用・コミット規約・リリースエンジニアリング標準作法
+- `documentation-standard` — 日本の公的コンテキスト向け文書構成基準（CONTRIBUTING.md 準拠）
+- `research-best-practices` — 自治体サイトの構造と CMS 判定パターンのリサーチ手法
+- `source-code-editor-skill` — `./src` 配下の設計・実装と品質エンジニアリング規範
 
 ## 別PCでのセットアップ（Windows）
 
-クローン後、各スキルフォルダへのジャンクションを `~/.gemini/config/skills/` に作成します。
+クローン後、Antigravity（`~/.gemini/config/skills/`）と Codex（`~/.codex/skills/`）の両方にジャンクションを作成します。
 
 ```powershell
 $repo = "$env:USERPROFILE\Documents\github\antigravity-skills"
-$skillsDir = "$env:USERPROFILE\.gemini\config\skills"
-New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
+$targets = @(
+    "$env:USERPROFILE\.gemini\config\skills",
+    "$env:USERPROFILE\.codex\skills"
+)
 
-Get-ChildItem $repo -Directory | Where-Object { $_.Name -ne ".git" } | ForEach-Object {
-    $link = Join-Path $skillsDir $_.Name
-    if (-not (Test-Path $link)) {
-        New-Item -ItemType Junction -Path $link -Target $_.FullName
+foreach ($skillsDir in $targets) {
+    New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
+    Get-ChildItem $repo -Directory | Where-Object { $_.Name -ne ".git" } | ForEach-Object {
+        $link = Join-Path $skillsDir $_.Name
+        if (-not (Test-Path $link)) {
+            New-Item -ItemType Junction -Path $link -Target $_.FullName | Out-Null
+        }
     }
 }
 ```

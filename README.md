@@ -12,6 +12,7 @@
 - `documentation-standard` — 日本の公的コンテキスト向け文書構成基準（CONTRIBUTING.md 準拠）
 - `research-best-practices` — 自治体サイトの構造と CMS 判定パターンのリサーチ手法
 - `source-code-editor-skill` — `./src` 配下の設計・実装と品質エンジニアリング規範
+- `ymm4-video-production` — YMM4（ずんだもん・四国めたん）解説・実況動画の制作ワークフローと品質基準
 
 ## 別PCでのセットアップ（Windows）
 

@@ -6,6 +6,7 @@
 
 - `a11y-exam` — ウェブアクセシビリティ適合試験（JIS X 8341-3:2016 レベルAA）
 - `write-cms-manual` — 各種CMSの操作マニュアル作成・更新・校正
+- `building-joruri-cms-site` — Joruri CMSの構成設計、MCP経由のサイト構築、記事取込、公開確認
 - `code-refactoring-standard` — CSS/JS/HTML のリファクタリング規範
 - `design-system-skill` — 「Design without code」のモダン UI デザインシステム
 - `development-workflow-skill` — Git 運用・コミット規約・リリースエンジニアリング標準作法

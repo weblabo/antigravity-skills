@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joruri CMS サイト構築"
+  short_description: "Joruri CMSの構成設計から記事登録・レイアウト設定・公開確認までを支援"
+  default_prompt: "$building-joruri-cms-site を使い、資料と既存設定を照合してJoruri CMSのサイト構築を進めてください。"

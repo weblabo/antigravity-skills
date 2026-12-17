@@ -11,6 +11,7 @@
 - `design-system-skill` — 「Design without code」のモダン UI デザインシステム
 - `development-workflow-skill` — Git 運用・コミット規約・リリースエンジニアリング標準作法
 - `documentation-standard` — 日本の公的コンテキスト向け文書構成基準（CONTRIBUTING.md 準拠）
+- `emdash-contributing` — EmDash 本体（emdash-cms/emdash フォーク）の事前調査、ローカル環境構築、Feature Plan / RFC / Direct PR 作成手順
 - `research-best-practices` — 自治体サイトの構造と CMS 判定パターンのリサーチ手法
 - `source-code-editor-skill` — `./src` 配下の設計・実装と品質エンジニアリング規範
 - `ymm4-video-production` — YMM4（ずんだもん・四国めたん）解説・実況動画の制作ワークフローと品質基準

@@ -5,7 +5,7 @@ description: "EmDash CMS 本体（emdash-cms/emdash フォーク）へのコン�
 
 # EmDash Contributing Workflow
 
-EmDash モノレポ（`emdash-cms/emdash` のフォーク）でソース修正・翻訳・設計提案を行い、Pull Request を作成するための標準手順です。対象リポジトリの `CONTRIBUTING.md` や `proposals/README.md` が更新されている場合は、常にリポジトリ内の最新記述を優先してください。
+EmDash モノレポ（`emdash-cms/emdash` のフォーク）でソース修正・翻訳・設計提案を行い、Pull Request を作成するための標準手順です。対象リポジトリの `CONTRIBUTING.md`・`proposals/README.md`・`AI_POLICY.md` が更新されている場合は、常にリポジトリ内の最新記述を優先してください。
 
 ## 1. 事前調査（重複・競合チェック）
 
@@ -37,6 +37,8 @@ git grep -i "<キーワード>" proposals/
 - Design PR には **`proposals/` 配下のドキュメントのみ** を含め、実装コードは混ぜません（ローカルやフォークでの試作結果へのリンクは推奨されます）。
 - PR テンプレートは `.github/PULL_REQUEST_TEMPLATE/design.md` を使い、PR タイトルの先頭に `design:` を付けます。
 - マージ時に `proposals/README.md` の Proposal index 表へ追記します。
+- **承認確認**: PR 上の `Approval status` コメントおよび `Human Maintainer approval` チェックで Maintainer の Approve を確認します（Feature Plan は作者以外の人間 Maintainer 1名の承認が必要）。承認後に `status: accepted` と Proposal index を更新し、**Design PR がマージされた時点**で実装 PR の提出が可能になります。
+- **人間操作の必須範囲（`AI_POLICY.md` 準拠）**: Design PR の作成、および Design PR・Issue・Discussion へのコメント／返信は **必ず人間が手動で行います**（AI エージェントはプロポーザル本文作成・ローカル検証・人間の明示的承認後のブランチプッシュまで）。
 
 ## 3. ローカル環境構築と動作確認
 
@@ -110,7 +112,17 @@ pnpm test:e2e
 
 ```powershell
 git push -u origin <branch-name>
+# 実装 PR（人間の明示的承認後）。Design PR は AI_POLICY.md により人間が手動で作成する。
 gh pr create --repo emdash-cms/emdash --base main --head <your-org-or-user>:<branch-name> --title "..." --body-file ...
 ```
 
 - AI ツールを使用してコード・文書・翻訳を作成した場合は、人間がレビュー・動作確認を行ったうえで、PR テンプレートの **AI assistance** 欄に使用したモデル／ツール名を必ず明記します。
+- `AI_POLICY.md` により、Design PR の作成および Design PR・Issue・Discussion へのコメント投稿は AI エージェントが代行せず、必ず人間が行います。
+
+### 4.4 CLA 署名（初回 PR 時・Design PR 含む）
+- 初回 PR（Design PR を含む）を作成すると、Cloudflare CLA の `CLAssistant` チェックが `FAILURE`（`cla: needed` ラベル）になります。
+- [Cloudflare CLA](https://www.cloudflare.com/cla/) の内容を確認したうえで、**コントリビューター本人の GitHub アカウントから手動で** 対象 PR に次の一文をコメントします（法的同意かつ `AI_POLICY.md` の制約により、AI エージェントは代行しません）：
+  ```text
+  I have read the CLA Document and I hereby sign the CLA
+  ```
+- 数秒後に `CLAssistant` が `SUCCESS` となり、`cla: signed` ラベルへ切り替わります。GitHub アカウント単位で一度署名すれば、以降の実装 PR 等では再署名不要です。

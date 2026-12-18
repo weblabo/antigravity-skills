@@ -92,6 +92,8 @@ description: Joruri CMS（JoruriCMS、ジョールリCMS）のサイト構築・
 2. 「ファイルアップロード」から、依頼された `robots.txt` や `favicon.ico` をルート直下に配置する。既存ファイルの上書きは更新依頼がある場合に限る。
 3. 公開後は未ログインで `/robots.txt` または `/favicon.ico` にアクセスし、HTTP 200 と配信内容を確認する。前者は指示どおりのテキストか、後者はアイコンとして読み込めるかを確かめる。
 
+CSS・JavaScript・画像を登録、移行、整形するときは、[テーマファイルの管理と書式](references/design.md#テーマファイルの管理と書式) に従う。
+
 JavaScriptを使う場合は、[JavaScriptの役割と初期表示](references/design.md#javascriptの役割と初期表示) を確認する。データと検索条件はCMSで管理し、初期表示はHTMLとCSSで整える。
 
 ## 4. 確認して報告する

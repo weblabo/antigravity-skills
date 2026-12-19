@@ -456,7 +456,10 @@ export async function renderEyecatch({
 
 // Optional CLI usage:
 // node eyecatch-generator.mjs --title="行1|行2|行3" --badge="セキュリティ" --tags="security" --illu="waf" --out="eyecatch.png"
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const isDirectRun =
+	process.argv[1] &&
+	fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url));
+if (isDirectRun) {
 	const args = Object.fromEntries(
 		process.argv
 			.slice(2)

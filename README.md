@@ -14,6 +14,7 @@
 - `emdash-contributing` — EmDash 本体（emdash-cms/emdash フォーク）の事前調査、ローカル環境構築、Feature Plan / RFC / Direct PR 作成手順
 - `research-best-practices` — 自治体サイトの構造と CMS 判定パターンのリサーチ手法
 - `source-code-editor-skill` — `./src` 配下の設計・実装と品質エンジニアリング規範
+- `weblabo-eyecatch` — WebLabo 記事アイキャッチ生成（15色テーマ・方眼カード＋右枠イラスト、スクリプト・素材同梱）
 - `ymm4-video-production` — YMM4（ずんだもん・四国めたん）解説・実況動画の制作ワークフローと品質基準
 
 ## 別PCでのセットアップ（Windows）

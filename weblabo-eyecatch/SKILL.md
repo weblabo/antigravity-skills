@@ -1,6 +1,6 @@
 ---
 name: "weblabo-eyecatch"
-description: "WebLabo（weblabo.net）の記事作成・下書き登録・既存記事のアイキャッチ生成や差し替えを行うときに必ず使う。規定の 1200×675 方眼カード＋15色テーマ＋右枠イラスト形式を scripts/eyecatch-generator.mjs で生成し、既存素材に無い場合のみ image-generator（Nano Banana）で右枠イラスト素材を作成する手順とコントラスト・公開日時維持ルールを定める。"
+description: "WebLabo の記事作成・下書き登録・既存記事のアイキャッチ生成や差し替えを行うときに必ず使う。規定の 1200×675 方眼カード＋15色テーマ＋右枠イラスト形式を scripts/eyecatch-generator.mjs で生成し、既存素材に無い場合のみ image-generator（Nano Banana）で右枠イラスト素材を作成する手順とコントラスト・公開日時維持ルールを定める。"
 ---
 
 # WebLabo Eyecatch Generator
@@ -10,11 +10,11 @@ WebLabo ブログ記事のアイキャッチ画像（`1200×675` PNG）を規定
 ## 基本ルール
 
 - **規定スクリプトを必ず使用する**: 原則 `scripts/eyecatch-generator.mjs` で生成する。ユーザーから別デザインの明示指示がある場合を除き、アイキャッチ全体を `image-generator`（Nano Banana）で別デザインとして直接生成しない。
-- **実行ディレクトリ**: `satori` と `@cf-wasm/resvg` はプロジェクト側の `node_modules` から解決する。`weblabo-site` など該当パッケージがインストールされたワークスペースのカレントディレクトリから実行する（別ディレクトリから実行する場合は環境変数 `EYECATCH_WORKSPACE` にワークスペースパスを指定する）。
+- **実行ディレクトリ**: `satori` と `@cf-wasm/resvg` はプロジェクト側の `node_modules` から解決する。該当パッケージがインストールされたプロジェクトのカレントディレクトリから実行する（別ディレクトリから実行する場合は環境変数 `EYECATCH_WORKSPACE` にワークスペースパスを指定する）。
 - **コントラスト比**: バッジ・タグの文字色と背景色のコントラスト比は **4.5:1 以上** を維持する（背景色が変化する素材を使う場合は最悪値でも基準を満たすことを確認する）。
 - **アップロード手順**: 生成した画像は MCP の `media_upload`（base64）ではなく **EmDash CLI** でアップロードする。
   ```powershell
-  npx emdash media upload "<output.png>" --url https://weblabo.net --alt "<代替テキスト>" --json
+  npx emdash media upload "<output.png>" --url <SITE_URL> --alt "<代替テキスト>" --json
   ```
 - **既存記事の差し替え**: 公開済み記事のアイキャッチを差し替える場合は、事前に `publishedAt` を控え、差し替え後も同じ値であることを必ず確認する。
   - サイト上の表示・`og:image` は即時更新されるが、投稿済み Bluesky の画像（Blob 埋め込み）は更新されない。投稿済み X のカード画像は X 側の OGP キャッシュが残る。

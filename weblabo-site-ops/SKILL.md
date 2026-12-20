@@ -1,23 +1,23 @@
 ---
 name: "weblabo-site-ops"
-description: "WebLabo（weblabo.net）の記事作成・下書き登録・メディアアップロード・記事用画面キャプチャ取得・本番デプロイ後の管理画面確認を行うときに使う。EmDash CLI によるメディアアップロード、プレースホルダー URL 規約、1200px キャプチャ基準、公開後・デプロイ後の確認手順を定める。"
+description: "WebLabo の記事作成・下書き登録・メディアアップロード・記事用画面キャプチャ取得・本番デプロイ後の管理画面確認を行うときに使う。EmDash CLI によるメディアアップロード、プレースホルダー URL 規約、1200px キャプチャ基準、公開後・デプロイ後の確認手順を定める。"
 ---
 
 # WebLabo Site Operations
 
-WebLabo（`weblabo.net` / EmDash CMS）固有の記事作成・運用・デプロイ後確認ルール。
+WebLabo（EmDash CMS）固有の記事作成・運用・デプロイ後確認ルール。
 
 ## 記事作成
 
 - 「記事を作成して」と依頼されたら、`weblabo-eyecatch` スキルに従ってアイキャッチを設定し、本文に内容に即したスクリーンショットを挿入して、EmDash の「記事」に下書き（`draft`）として登録する。
 - 既存記事のアイキャッチを差し替えるときは、記事の公開日時を維持する。差し替え前に EmDash の `publishedAt` を控え、反映後に同じ値であることを確認する。
-- 記事本文やコード例の中では、本番サイトの URL（`https://weblabo.net`）ではなくサンプル／プレースホルダー URL（例：`https://example.com`）を使用する。
+- 記事本文やコード例の中では、本番サイトの URL ではなくサンプル／プレースホルダー URL（例：`https://example.com`）を使用する。
 
 ## メディアアップロード
 
 - メディアファイルのアップロードは、出力トークン消費を抑えるため MCP の `media_upload`（base64）ではなく **EmDash CLI** を使用する。
   ```powershell
-  npx emdash media upload "<file>" --url https://weblabo.net --alt "<代替テキスト>" --json
+  npx emdash media upload "<file>" --url <SITE_URL> --alt "<代替テキスト>" --json
   ```
 
 ## 画面キャプチャ取得

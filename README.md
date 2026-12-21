@@ -1,6 +1,6 @@
 # antigravity-skills
 
-自作の Antigravity / Codex 共用スキルを管理するリポジトリです。
+自作および外部の Antigravity / Codex 共用スキルを管理するリポジトリです。
 
 ## 収録スキル
 
@@ -17,6 +17,15 @@
 - `weblabo-eyecatch` — WebLabo 記事アイキャッチ生成（15色テーマ・方眼カード＋右枠イラスト、スクリプト・素材同梱）
 - `weblabo-site-ops` — WebLabo（EmDash CMS）の記事作成・メディアアップロード・画面キャプチャ・デプロイ後確認の運用手順
 - `ymm4-video-production` — YMM4（ずんだもん・四国めたん）解説・実況動画の制作ワークフローと品質基準
+- `srpg-ui-design` — srpg-for-godot 専用。日本語の戦闘HUD、タイトル、ステータス、設定の設計と操作検証
+
+### 外部スキル
+
+以下は配布元の指定リビジョンを収録しています。各リンクは取得元を示します。別PCでも下記の共通手順で利用できます。
+
+- [game-ui-ux](https://github.com/parodyband/game-ui-ux/tree/f36ba36201ff210b365e4e8e8b0f184dae76f551/skills/game-ui-ux) — ゲームの情報設計、戦術プレビュー、コントローラー操作。[MIT](./game-ui-ux/LICENSE)
+- [godot-ui-control](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-ui-control) — Godot 4 のレイアウト、テーマ、フォーカス制御。[Apache-2.0](./godot-ui-control/LICENSE)・[NOTICE](./godot-ui-control/NOTICE)
+- [directing-game-visuals](https://github.com/abagames/agentic-gamedev-skills/tree/85d072d6237d8b4531fcdb31ca6fe3d413d11200/.agents/skills/directing-game-visuals) — 構図、配色、演出によるゲーム状態の伝達。[MIT](./directing-game-visuals/LICENSE)
 
 ## 別PCでのセットアップ（Windows）
 
@@ -42,4 +51,4 @@ foreach ($skillsDir in $targets) {
 
 ## ライセンス
 
-本リポジトリのスキルおよびスクリプトは [MIT License](./LICENSE) のもとで公開されています。
+外部スキルには上記の各ライセンスが適用されます。自作スキルおよびスクリプトは [MIT License](./LICENSE) のもとで公開されています。

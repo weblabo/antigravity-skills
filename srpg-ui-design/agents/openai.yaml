@@ -1,0 +1,4 @@
+interface:
+  display_name: "SRPG UI デザイン"
+  short_description: "Godot製ヘックスSRPGの画面設計・実装・操作検証"
+  default_prompt: "$srpg-ui-design を使って、戦闘画面の視認性とコントローラー操作を見直してください。"

@@ -25,7 +25,7 @@
 - [building-joruri-cms-site](./web/building-joruri-cms-site/SKILL.md) — Joruri CMSの構成設計、MCP経由のサイト構築、記事取込、公開確認
 - [design-system-skill](./web/design-system-skill/SKILL.md) — 「Design without code」のモダン UI デザインシステム
 - [emdash-contributing](./web/emdash-contributing/SKILL.md) — EmDash 本体（emdash-cms/emdash フォーク）の事前調査、ローカル環境構築、Feature Plan / RFC / Direct PR 作成手順
-- [weblabo-site-ops](./web/weblabo-site-ops/SKILL.md) — WebLabo（EmDash CMS）の記事作成・メディアアップロード・画面キャプチャ・デプロイ後確認の運用手順
+- [weblabo-site-ops](./web/weblabo-site-ops/SKILL.md) — WebLabo（EmDash CMS）の記事作成・品質/重複防止基準・メディアアップロード・画面キャプチャ・デプロイ後確認の運用手順
 
 ### 文書・調査
 

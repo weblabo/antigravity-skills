@@ -1,0 +1,4 @@
+interface:
+  display_name: "SRPG コードレビュー"
+  short_description: "Godot製ヘックスSRPGの戦闘、保存、画面遷移を読み取り専用でレビュー"
+  default_prompt: "$srpg-code-review を使い、変更差分と呼び出し元を調べて、不具合の発生条件と回帰テスト案を報告してください。"

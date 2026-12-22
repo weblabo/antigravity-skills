@@ -4,7 +4,7 @@
 
 ## 1. 配置先
 
-- スキル本体は必ずこのリポジトリ配下（`./<skill-name>/`）に配置する。
+- スキル本体は必ずこのリポジトリ配下（`./<genre>/<skill-name>/`）に配置する。
 - `~/.gemini/config/skills/` や `~/.codex/skills/` に実体ファイルを直接作成・コピーしない。
 - 公開リポジトリのため、スキルやドキュメント内に PC 固有のユーザー名を含む絶対パス（`C:\Users\<user>\...`）や個人情報を記載しない（`%USERPROFILE%` や `~`、相対パスを使用する）。
 
@@ -12,19 +12,7 @@
 
 新規スキルを追加した際は、Antigravity と Codex の両方で認識されるよう、以下の2箇所に **Junction（ジャンクション）** を作成する。
 
-```powershell
-$repo = "$env:USERPROFILE\Documents\github\antigravity-skills"
-$skillName = "<skill-name>"
-$target = Join-Path $repo $skillName
-
-foreach ($skillsDir in @("$env:USERPROFILE\.gemini\config\skills", "$env:USERPROFILE\.codex\skills")) {
-    New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
-    $link = Join-Path $skillsDir $skillName
-    if (-not (Test-Path $link)) {
-        New-Item -ItemType Junction -Path $link -Target $target | Out-Null
-    }
-}
-```
+既存の分類（game、development、web、documents、media）を優先し、スキル名は分類をまたいで一意にする。リポジトリ直下で `./setup-skills.ps1 -WhatIf` を確認後、`./setup-skills.ps1` を実行して両方のリンクを検証する。実フォルダや別のリポジトリを指すリンクを削除しない。
 
 ## 3. ドキュメント更新と GitHub への反映
 

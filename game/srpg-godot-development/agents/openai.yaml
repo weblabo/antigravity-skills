@@ -1,0 +1,4 @@
+interface:
+  display_name: "SRPG Godot 開発"
+  short_description: "Godot製ヘックスSRPGの実装、共通化、セーブ互換性と回帰テスト"
+  default_prompt: "$srpg-godot-development を使い、仕様と既存処理を確認して変更を実装し、回帰テストを追加してください。"

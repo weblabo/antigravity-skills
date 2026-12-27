@@ -73,7 +73,9 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/test_battle_controls.gd
 ```
 
-3. ゲーム変更後は対象のデバッグ実行を再起動し、CUA等の実画面操作で変更箇所の表示、決定、取消、再表示を確認する。重なりは最大情報量の場面で調べる。検証で変えた設定を戻す。実機パッド、キー入力、テストでの模擬入力を区別して報告する。
+3. 画面変更後は対象のテスト用 Godot ウィンドウをバックグラウンド座標（例: `--position -2000,-2000`）で起動し、`cua-driver` の `list_windows` → `get_window_state`（`include_accessibility_tree: false`, `display_only: true`, `max_image_dimension: 0`, `screenshot_out_file` 指定）で実画面キャプチャを取得する。
+   - 保存先はリポジトリ内の `tmp/captures/<項目IDまたは機能名>/<連番_画面名>.png`（`.gitignore` 対象）とし、確認後も画像を削除せず残して完了報告に保存先リンクを記載する。
+   - テスト用プロセスと一時表示スクリプトのみ終了・削除し、検証で変えた設定を戻す。実機パッド、キー入力、テストでの模擬入力、CUA 目視確認を区別して報告する。
 4. 変更点、確認結果、未確認事項を簡潔に記す。進捗表は実装範囲に合わせる。ゲーム本体のコミット・公開は依頼の範囲に従い、tmp/ は除外する。
 
 ## 操作とガイドの統一
